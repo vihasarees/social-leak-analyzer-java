@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Social Media Leak Analyzer</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}" />
+</head>
+<body>
+<div class="container">
+  <h1>🔎 Social Media Data Leak Analyzer (Java)</h1>
+  <p>CSV upload karo (columns: <b>id, text, created_at, visibility</b>)</p>
+  <form th:action="@{/analyze}" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".csv" required />
+    <button type="submit">Analyze</button>
+  </form>
+  <p th:if="${error}" th:text="${error}" class="error"></p>
+  <hr/>
+  <p>Sample CSV: <a href="https://example.com" onclick="return false;">Use the provided sample in the ZIP</a></p>
+</div>
+</body>
+</html>

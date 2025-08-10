@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Results</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}" />
+</head>
+<body>
+<div class="container">
+  <h1>📋 Findings (Highest risk first)</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Created</th><th>Visibility</th><th>Score</th><th>Entities</th><th>Redacted</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="f : ${findings}">
+        <td th:text="${f.id}"></td>
+        <td th:text="${f.createdAt}"></td>
+        <td th:text="${f.visibility}"></td>
+        <td th:text="${f.score}"></td>
+        <td th:text="${f.entities}"></td>
+        <td th:text="${f.redacted}"></td>
+      </tr>
+    </tbody>
+  </table>
+  <p><a href="/" class="back">← Back</a></p>
+</div>
+</body>
+</html>
